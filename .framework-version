@@ -1,6 +1,6 @@
 {
   "framework_version": "1.0.0-rc.2",
-  "framework_ref": "1a486074664dc45385974e9417eb3366d23a069d",
+  "framework_ref": "0edd99859db2c8673fc080ffb5f5b80dec52dffa",
   "pipeline": true,
   "files": {
     "pages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
