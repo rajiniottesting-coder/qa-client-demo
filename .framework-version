@@ -1,5 +1,6 @@
 {
   "framework_version": "1.0.0-rc.2",
+  "framework_ref": "1a486074664dc45385974e9417eb3366d23a069d",
   "pipeline": true,
   "files": {
     "pages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -32,6 +33,5 @@
     ".github/actions/qa-framework/action.yml": "35c645e0b360247a54689698efa375a858fa62a8e4309c28df631db17a33fb04",
     ".github/actions/qa-project/action.yml": "9a2c2cbd164c347cd38546670a4077ce21d8d4cce202758dd0bfa6b097bc6234",
     ".github/actions/tracker-settings/action.yml": "83821b9350013c48c803737148c9042c58c9eb269940e6f55fc728874a0e218e"
-  },
-  "framework_ref": "c221f09d475d6b35e6714a8ee97f3c0f2abab620"
+  }
 }
