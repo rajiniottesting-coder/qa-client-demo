@@ -1,0 +1,58 @@
+# Artifact cleanup - keeps Actions storage inside the plan's quota.
+#
+# Daily, and on demand. Deletes artifacts older than 2 days (Agent 5 reads its
+# report within minutes; a person debugging a failure has two days). Artifacts
+# of runs still queued or in progress are never touched.
+#
+# Manual run: Actions -> Artifact cleanup -> Run workflow. Choose "dry run" to
+# see what would go first.
+name: Artifact cleanup
+
+on:
+  schedule:
+    - cron: "30 20 * * *"          # 02:00 IST daily
+  workflow_dispatch:
+    inputs:
+      older_than_days:
+        description: "Delete artifacts at least this many days old"
+        required: false
+        default: "2"
+      dry_run:
+        description: "List only; delete nothing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  actions: write                     # list and delete artifacts
+  contents: read
+
+concurrency:
+  group: artifact-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - name: The framework (this repository, or the release a client project is pinned to)
+        uses: ./.github/actions/qa-framework
+        with:
+          repository: ${{ vars.QA_FRAMEWORK_REPO }}
+          token: ${{ secrets.QA_FRAMEWORK_TOKEN }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.13"
+      - run: pip install "requests>=2.32" --quiet
+      - name: Delete old artifacts
+        env:
+          IN_OLDER_THAN_DAYS: ${{ github.event.inputs.older_than_days }}   # a variable, never spliced into the script
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: |
+          YES=(--yes)
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then YES=(); fi
+          python -m scripts.cleanup_artifacts \
+            --older-than-days "${IN_OLDER_THAN_DAYS:-2}" "${YES[@]}"

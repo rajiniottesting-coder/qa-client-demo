@@ -1,0 +1,119 @@
+# ─────────────────────────────────────────────────────────────
+# Pipeline health check (F-23)
+#
+# A scheduled agent that kept failing, or an expired credential, used to show
+# up only as red runs in the Actions tab - nobody was told, and the pipeline
+# could stop quietly. This check reports them on ONE tracker issue that people
+# watch (core/pipeline_health.py): a comment when a problem starts, one when it
+# ends, nothing while it persists.
+#
+# Checks: the tracker's credentials (if refused, THIS run fails - GitHub then
+# notifies the workflow's owner, since no alert can be posted); every
+# scheduled workflow failing `pipeline_health.consecutive_failures` scheduled
+# runs in a row (read from .github/workflows, so new ones are watched too);
+# the repo host token and its expiry; the model endpoint.
+#
+# Three times a day, outside the night run: 08:50, 12:50, 16:50 IST.
+# ─────────────────────────────────────────────────────────────
+
+name: Pipeline health
+
+on:
+  schedule:
+    - cron: "20 3,7,11 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print the findings only; write nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pipeline-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the pipeline's health
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          ref: main
+      - name: The framework (this repository, or the release a client project is pinned to)
+        uses: ./.github/actions/qa-framework
+        with:
+          repository: ${{ vars.QA_FRAMEWORK_REPO }}
+          token: ${{ secrets.QA_FRAMEWORK_TOKEN }}
+
+      - name: Agent identity (the GitHub App's token, else GH_PAT)
+        id: identity
+        uses: ./.github/actions/agent-identity
+        with:
+          client-id: ${{ vars.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          fallback-token: ${{ secrets.GH_PAT }}
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --require-hashes -r "$QA_FRAMEWORK_ROOT/requirements.lock"
+
+      - name: The tracker's settings (the ones its adapter declares)
+        # Every later step of the job has them; none here runs a pull request's code.
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/tracker-settings
+        with:
+          secrets: ${{ toJSON(secrets) }}
+          vars: ${{ toJSON(vars) }}
+
+      - name: Run the health check
+        env:
+          # The token the agents use, so its refusal or expiry is what is checked.
+          GITHUB_TOKEN: ${{ steps.identity.outputs.token }}
+          # A GitHub App's token is created for each run: no expiry to watch.
+          REPO_HOST_TOKEN_PER_RUN: ${{ steps.identity.outputs.kind == 'app' }}
+          GITHUB_REPO: ${{ vars.GH_REPO || github.repository }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_BASE: ${{ vars.OPENAI_API_BASE }}
+          # The cheapest model the agents use (its price prices the probe).
+          LLM_MODEL: ${{ vars.LLM_MODEL_LIGHT || vars.LLM_MODEL || 'claude-opus-4-6' }}
+          # Every model the agents use is probed: a provider can refuse one
+          # model (its own budget) and answer another.
+          LLM_MODELS_TO_CHECK: ${{ vars.LLM_MODEL_LIGHT }},${{ vars.LLM_MODEL_FALLBACK }},${{ vars.LLM_MODEL || 'claude-opus-4-6' }}
+          LLM_PRICE_INPUT_PER_1M: ${{ vars.LLM_PRICE_INPUT_PER_1M }}
+          LLM_PRICE_OUTPUT_PER_1M: ${{ vars.LLM_PRICE_OUTPUT_PER_1M }}
+        run: |
+          DRY_RUN_FLAG=()
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            DRY_RUN_FLAG=(--dry-run)
+          fi
+          python -m scripts.pipeline_health_check "${DRY_RUN_FLAG[@]}"
+
+      # Group B (R2 R3 R4 X5): a story or test case changed after drafting or
+      # coding, a cancelled story whose scenarios still run, an agent PR out of
+      # sync with main - one comment each, said once (core/tracker_watch.py).
+      - name: Watch stories, test cases and agent PRs
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ steps.identity.outputs.token }}
+          REPO_HOST_TOKEN_PER_RUN: ${{ steps.identity.outputs.kind == 'app' }}
+          GITHUB_REPO: ${{ vars.GH_REPO || github.repository }}
+        run: |
+          DRY_RUN_FLAG=()
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            DRY_RUN_FLAG=(--dry-run)
+          fi
+          python -m scripts.watch_tracker "${DRY_RUN_FLAG[@]}"
