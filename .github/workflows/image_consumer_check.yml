@@ -1,0 +1,140 @@
+# ─────────────────────────────────────────────────────────────
+# The framework's container image, consumed by this project the way another
+# CI system would (templates/ci/ in the framework): every agent and step runs
+# as `docker run <image> <command>` with the project mounted at /project and
+# only the settings handed to it - no GitHub Actions step, action or
+# GITHUB_* variable inside the container. The image is built from the
+# framework commit .framework-version pins (framework_ref, else the release).
+#
+# This project's own check (not a synced framework file). Run by hand:
+# Actions -> Image consumer check -> Run workflow. Dry runs only: nothing is
+# written to the tracker and no pull request is opened.
+# ─────────────────────────────────────────────────────────────
+name: Image consumer check
+
+on:
+  workflow_dispatch:
+    inputs:
+      story_key:
+        description: "A story of this project with approved test cases (dry runs of Agents 0, 1, 2 and 5)"
+        required: true
+        default: "SCRUM-511"
+      pr_number:
+        description: "A pull request of this repository (Agent 3's dry run)"
+        required: true
+        default: "1"
+
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+
+jobs:
+  consume:
+    name: Every agent from the image
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+
+      - name: The framework commit this project pins
+        id: pin
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          d = json.load(open(".framework-version"))
+          print("ref=" + (d.get("framework_ref") or "v" + d["framework_version"]))
+          PY
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          repository: ${{ vars.QA_FRAMEWORK_REPO }}
+          ref: ${{ steps.pin.outputs.ref }}
+          path: .image-src
+          persist-credentials: false
+
+      - name: Build the image (the framework's Dockerfile)
+        run: |
+          VERSION=$(cd .image-src && python3 -c "from core.version import __version__; print(__version__)")
+          docker build --build-arg VERSION="$VERSION" -t qa-agents-framework:consumer .image-src
+          rm -rf .image-src
+
+      - name: The agents' identity (for the repository-host adapter only)
+        id: identity
+        uses: ./.github/actions/agent-identity
+        with:
+          client-id: ${{ vars.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          fallback-token: ${{ secrets.GH_PAT }}
+
+      - name: Every agent and step from the image
+        env:
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          VARS_JSON: ${{ toJSON(vars) }}
+          REPO_TOKEN: ${{ steps.identity.outputs.token }}
+          REPO: ${{ github.repository }}
+          STORY: ${{ github.event.inputs.story_key }}
+          PR: ${{ github.event.inputs.pr_number }}
+        run: |
+          set -u
+          ENVF="$RUNNER_TEMP/qa.env"
+          # Only what a CI system would hand the container: the tracker's and
+          # model's settings, the application logins, the repository host's
+          # token - never a GITHUB_ACTIONS / GITHUB_* runner variable.
+          python3 - "$ENVF" <<'PY'
+          import json, os, re, sys
+          s, v = json.loads(os.environ["SECRETS_JSON"]), json.loads(os.environ["VARS_JSON"])
+          keep = re.compile(r"^(JIRA_|OPENAI_|LLM_|APP_USER_|APP_PASSWORD)")
+          out = {k: x for d in (v, s) for k, x in d.items() if keep.match(k)}
+          out.update(GITHUB_TOKEN=os.environ["REPO_TOKEN"], GITHUB_REPO=os.environ["REPO"],
+                     QA_OUTPUT_FILE="/project/reports/steps.env", CI="true")
+          with open(sys.argv[1], "w") as f:
+              for k, x in sorted(out.items()):
+                  f.write(f"{k}={x}\n")
+          PY
+          mkdir -p reports && : > reports/steps.env && chmod -R a+rwX .
+          results=()
+          step() {
+            local name="$1"; shift
+            echo "::group::$name"
+            docker run --rm --env-file "$ENVF" -v "$PWD:/project" qa-agents-framework:consumer "$@"
+            local code=$?
+            echo "::endgroup::"
+            results+=("$code|$name")
+            echo "$name -> exit $code"
+          }
+          step "version"                 version
+          step "help lists the commands" --help
+          step "sync --check"            sync --root . --check
+          step "onboarding check"        onboard --root .
+          step "setup check"             setup
+          step "health (dry run)"        health --dry-run
+          step "agent0 (dry run)"        agent0 --story "$STORY" --dry-run --force
+          step "agent1 (dry run)"        agent1 --story "$STORY" --dry-run
+          step "agent2 (dry run)"        agent2 --story "$STORY" --dry-run
+          step "agent3 (dry run)"        agent3 --pr "$PR" --dry-run
+          step "agent4: how tests run"   agent4-step test-run
+          step "agent4: browser tests"   agent4-step run --workers 2
+          step "agent5 (dry run)"        agent5 --story "$STORY" --dry-run
+          step "inventory check (login)" verify-inventory --page login
+          echo "## Image consumer check" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Step | Exit |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          failed=0
+          for r in "${results[@]}"; do
+            code="${r%%|*}"; name="${r#*|}"
+            echo "| $name | $code |" >> "$GITHUB_STEP_SUMMARY"
+            [ "$code" = 0 ] || failed=1
+          done
+          echo "--- steps.env (step outputs via QA_OUTPUT_FILE) ---"; cat reports/steps.env
+          exit $failed
+
+      - name: Keep the reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        with:
+          name: image-consumer-reports
+          path: reports/
+          retention-days: 3
