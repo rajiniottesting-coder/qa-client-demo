@@ -1,3 +1,4 @@
+# Validation (throw-away, never merge): an edited synced copy must fail Agent 4.
 """
 BasePage — parent class for all page objects.
 Holds the Playwright `page` reference and common actions.
