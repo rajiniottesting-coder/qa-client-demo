@@ -1,0 +1,732 @@
+{
+ "generated": "2026-12-11 11:13",
+ "window_days": 30,
+ "kpis": {
+  "runs": 3,
+  "latest_run": {
+   "commit": "f312a898a46bd0b5718848af7ca44fe186727c40",
+   "conclusion": "success",
+   "duration_s": 98.892,
+   "event": "schedule",
+   "failed": 0,
+   "flaky": 0,
+   "outage": 0,
+   "passed": 18,
+   "run_id": 48770380951,
+   "schema": 1,
+   "skipped": 0,
+   "started": "2026-12-11T11:09:12+00:00",
+   "tests": 18,
+   "url": "https://github.com/rajiniottesting-coder/qa-client-demo/actions/runs/48770380951"
+  },
+  "latest_pass_rate": 1.0,
+  "window_pass_rate": 1.0,
+  "flaky": 0,
+  "outage_runs": 2,
+  "tests": 18
+ },
+ "trend": {
+  "run": [
+   48539288682,
+   48554449018,
+   48770380951
+  ],
+  "started": [
+   "2026-12-10 11:49",
+   "2026-12-10 13:16",
+   "2026-12-11 11:09"
+  ],
+  "url": [
+   "https://github.com/rajiniottesting-coder/qa-client-demo/actions/runs/48539288682",
+   "https://github.com/rajiniottesting-coder/qa-client-demo/actions/runs/48554449018",
+   "https://github.com/rajiniottesting-coder/qa-client-demo/actions/runs/48770380951"
+  ],
+  "passed": [
+   0,
+   0,
+   18
+  ],
+  "flaky": [
+   0,
+   0,
+   0
+  ],
+  "failed": [
+   0,
+   0,
+   0
+  ],
+  "outage": [
+   10,
+   10,
+   0
+  ],
+  "skipped": [
+   0,
+   0,
+   0
+  ],
+  "duration_min": [
+   5.2,
+   0.12,
+   1.65
+  ]
+ },
+ "latest": {
+  "run": {
+   "commit": "f312a898a46bd0b5718848af7ca44fe186727c40",
+   "conclusion": "success",
+   "duration_s": 98.892,
+   "event": "schedule",
+   "failed": 0,
+   "flaky": 0,
+   "outage": 0,
+   "passed": 18,
+   "run_id": 48770380951,
+   "schema": 1,
+   "skipped": 0,
+   "started": "2026-12-11T11:09:12+00:00",
+   "tests": 18,
+   "url": "https://github.com/rajiniottesting-coder/qa-client-demo/actions/runs/48770380951"
+  },
+  "rows": [],
+  "pass_rate": 1.0,
+  "passed": 18,
+  "expected": 0,
+  "changes": {
+   "previous": {
+    "commit": "ed5eed1fd2073a78f96eb4a64ae355958b57421d",
+    "conclusion": "failure",
+    "duration_s": 7.234,
+    "event": "push",
+    "failed": 0,
+    "flaky": 0,
+    "outage": 10,
+    "passed": 0,
+    "run_id": 48554449018,
+    "schema": 1,
+    "skipped": 0,
+    "started": "2026-12-10T13:16:30+00:00",
+    "tests": 10,
+    "url": "https://github.com/rajiniottesting-coder/qa-client-demo/actions/runs/48554449018"
+   },
+   "newly_failing": [],
+   "fixed": [],
+   "still_failing": [],
+   "new": [
+    "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"   \"-\"   \"]",
+    "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"\"-\"\"]",
+    "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"\"-\"demo.user@example.com\"]",
+    "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"Jane Doe\"-\"\"]",
+    "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[firefox-\"   \"-\"   \"]",
+    "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[firefox-\"\"-\"\"]",
+    "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[firefox-\"\"-\"demo.user@example.com\"]",
+    "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[firefox-\"Jane Doe\"-\"\"]"
+   ],
+   "gone": []
+  }
+ },
+ "slowest": [
+  {
+   "test": "tests.step_defs.test_login::test_a_failed_login_can_be_cleared_and_retried[firefox]",
+   "median_s": 43.5,
+   "max_s": 43.5,
+   "runs": 1
+  },
+  {
+   "test": "tests.step_defs.test_login::test_a_failed_login_can_be_cleared_and_retried[chromium]",
+   "median_s": 7.9,
+   "max_s": 7.9,
+   "runs": 1
+  },
+  {
+   "test": "tests.step_defs.test_login::test_successful_login_with_valid_credentials[chromium]",
+   "median_s": 7.5,
+   "max_s": 7.5,
+   "runs": 1
+  },
+  {
+   "test": "tests.step_defs.test_login::test_successful_login_with_valid_credentials[firefox]",
+   "median_s": 7.0,
+   "max_s": 7.0,
+   "runs": 1
+  },
+  {
+   "test": "tests.step_defs.test_login::test_login_fails_with_an_unknown_email_address[chromium]",
+   "median_s": 3.8,
+   "max_s": 3.8,
+   "runs": 1
+  },
+  {
+   "test": "tests.step_defs.test_login::test_login_fails_with_an_unknown_email_address[firefox]",
+   "median_s": 3.5,
+   "max_s": 3.5,
+   "runs": 1
+  },
+  {
+   "test": "tests.step_defs.test_login::test_login_fails_with_an_incorrect_password[chromium]",
+   "median_s": 3.1,
+   "max_s": 3.1,
+   "runs": 1
+  },
+  {
+   "test": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"Jane Doe\"-\"\"]",
+   "median_s": 2.6,
+   "max_s": 2.6,
+   "runs": 1
+  },
+  {
+   "test": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[firefox-\"\"-\"demo.user@example.com\"]",
+   "median_s": 2.5,
+   "max_s": 2.5,
+   "runs": 1
+  },
+  {
+   "test": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"\"-\"\"]",
+   "median_s": 2.4,
+   "max_s": 2.4,
+   "runs": 1
+  }
+ ],
+ "flaky": [],
+ "by_file": [
+  {
+   "name": "login.feature",
+   "tests": 10,
+   "passed": 10,
+   "failed": 0,
+   "other": 0,
+   "pass_rate": 1.0
+  },
+  {
+   "name": "signup_form.feature",
+   "tests": 8,
+   "passed": 8,
+   "failed": 0,
+   "other": 0,
+   "pass_rate": 1.0
+  }
+ ],
+ "by_story": [
+  {
+   "name": "(not traced)",
+   "tests": 10,
+   "passed": 10,
+   "failed": 0,
+   "other": 0,
+   "pass_rate": 1.0
+  },
+  {
+   "name": "SCRUM-511",
+   "tests": 8,
+   "passed": 8,
+   "failed": 0,
+   "other": 0,
+   "pass_rate": 1.0
+  }
+ ],
+ "defects": {
+  "total": 0,
+  "by_age": [],
+  "by_component": []
+ },
+ "defect_list": [],
+ "sprint": {
+  "id": 1,
+  "name": "SCRUM Sprint 1",
+  "start": "2026-11-14T04:00:00.000Z",
+  "end": "2026-11-27T18:20:00.000Z"
+ },
+ "traceability": [
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC1",
+   "criterion_text": "On the signup and login page, the heading \"New User Signup!\" is shown.",
+   "test_case": "SCRUM-513",
+   "test_case_summary": "[Positive] New User Signup! form is present on the signup and login page with required fields",
+   "scenario": "",
+   "result": "no scenario",
+   "result_date": "",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  },
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC2",
+   "criterion_text": "The signup form has a Name field, an Email Address field and a Signup button.",
+   "test_case": "SCRUM-513",
+   "test_case_summary": "[Positive] New User Signup! form is present on the signup and login page with required fields",
+   "scenario": "",
+   "result": "no scenario",
+   "result_date": "",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  },
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC3",
+   "criterion_text": "Pressing Signup with both fields empty does not leave the signup and login page.",
+   "test_case": "SCRUM-514",
+   "test_case_summary": "[Negative] Signup button does not advance past the signup and login page when required fields are empty or blank",
+   "scenario": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"   \"-\"   \"]",
+   "result": "passed",
+   "result_date": "2026-12-11",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  },
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC3",
+   "criterion_text": "Pressing Signup with both fields empty does not leave the signup and login page.",
+   "test_case": "SCRUM-514",
+   "test_case_summary": "[Negative] Signup button does not advance past the signup and login page when required fields are empty or blank",
+   "scenario": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"\"-\"\"]",
+   "result": "passed",
+   "result_date": "2026-12-11",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  },
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC3",
+   "criterion_text": "Pressing Signup with both fields empty does not leave the signup and login page.",
+   "test_case": "SCRUM-514",
+   "test_case_summary": "[Negative] Signup button does not advance past the signup and login page when required fields are empty or blank",
+   "scenario": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"\"-\"demo.user@example.com\"]",
+   "result": "passed",
+   "result_date": "2026-12-11",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  },
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC3",
+   "criterion_text": "Pressing Signup with both fields empty does not leave the signup and login page.",
+   "test_case": "SCRUM-514",
+   "test_case_summary": "[Negative] Signup button does not advance past the signup and login page when required fields are empty or blank",
+   "scenario": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[chromium-\"Jane Doe\"-\"\"]",
+   "result": "passed",
+   "result_date": "2026-12-11",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  },
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC3",
+   "criterion_text": "Pressing Signup with both fields empty does not leave the signup and login page.",
+   "test_case": "SCRUM-514",
+   "test_case_summary": "[Negative] Signup button does not advance past the signup and login page when required fields are empty or blank",
+   "scenario": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[firefox-\"   \"-\"   \"]",
+   "result": "passed",
+   "result_date": "2026-12-11",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  },
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC3",
+   "criterion_text": "Pressing Signup with both fields empty does not leave the signup and login page.",
+   "test_case": "SCRUM-514",
+   "test_case_summary": "[Negative] Signup button does not advance past the signup and login page when required fields are empty or blank",
+   "scenario": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[firefox-\"\"-\"\"]",
+   "result": "passed",
+   "result_date": "2026-12-11",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  },
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC3",
+   "criterion_text": "Pressing Signup with both fields empty does not leave the signup and login page.",
+   "test_case": "SCRUM-514",
+   "test_case_summary": "[Negative] Signup button does not advance past the signup and login page when required fields are empty or blank",
+   "scenario": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[firefox-\"\"-\"demo.user@example.com\"]",
+   "result": "passed",
+   "result_date": "2026-12-11",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  },
+  {
+   "story": "SCRUM-511",
+   "story_summary": "The login page offers a New User Signup! form beside the login form",
+   "story_status": "Done",
+   "story_sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criterion": "AC3",
+   "criterion_text": "Pressing Signup with both fields empty does not leave the signup and login page.",
+   "test_case": "SCRUM-514",
+   "test_case_summary": "[Negative] Signup button does not advance past the signup and login page when required fields are empty or blank",
+   "scenario": "tests.step_defs.test_signup_form::test_signup_does_not_advance_when_required_fields_are_empty_or_blank[firefox-\"Jane Doe\"-\"\"]",
+   "result": "passed",
+   "result_date": "2026-12-11",
+   "defects": [],
+   "unmapped_criteria": 0,
+   "note": ""
+  }
+ ],
+ "traceability_summary": {
+  "stories": 1,
+  "criteria": 3,
+  "criteria_uncovered": 0,
+  "criteria_unmapped": 0,
+  "test_cases": 2,
+  "test_cases_without_scenario": 1,
+  "results": {
+   "passed": 8
+  }
+ },
+ "story_groups": [
+  {
+   "story": "SCRUM-511",
+   "summary": "The login page offers a New User Signup! form beside the login form",
+   "status": "Done",
+   "sprints": [
+    "SCRUM Sprint 1"
+   ],
+   "criteria": 3,
+   "uncovered": 0,
+   "unmapped": 0,
+   "test_cases": 2,
+   "results": {
+    "passed": 8
+   },
+   "defects": [],
+   "rows": 10
+  }
+ ],
+ "sprint_compare": null,
+ "unlinked_defects": [],
+ "defect_history": {
+  "summary": {
+   "opened": 0,
+   "closed": 0,
+   "open": 0,
+   "by_pipeline": 0,
+   "by_person": 0,
+   "detection_rate": null,
+   "mean_days_to_close": null,
+   "reopened": 0,
+   "deleted": 0,
+   "closed_by_category": []
+  },
+  "trend": {
+   "days": [
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+   ],
+   "opened": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "closed": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "open": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "modules": [
+   {
+    "module": "login",
+    "scenarios": 5,
+    "opened": 0,
+    "by_pipeline": 0,
+    "by_person": 0,
+    "detection_rate": null,
+    "product": 0,
+    "closed": 0,
+    "open": 0,
+    "density": 0.0
+   },
+   {
+    "module": "signup_form",
+    "scenarios": 1,
+    "opened": 0,
+    "by_pipeline": 0,
+    "by_person": 0,
+    "detection_rate": null,
+    "product": 0,
+    "closed": 0,
+    "open": 0,
+    "density": 0.0
+   }
+  ],
+  "per": 10,
+  "recorded": 0,
+  "sync": {
+   "read": 0,
+   "new": 0,
+   "updated": 0,
+   "reopened": 0,
+   "deleted": 0,
+   "left_out": 0,
+   "dropped": 0,
+   "forgotten": 0
+  },
+  "sprints": [
+   {
+    "name": "SCRUM Sprint 1",
+    "start": "2026-11-14",
+    "end": "2026-11-27",
+    "opened": 0,
+    "closed": 0,
+    "open": 0,
+    "mean_days_to_close": null,
+    "reopened": 0,
+    "by_pipeline": 0,
+    "by_person": 0,
+    "detection_rate": null,
+    "written": "2026-12-11T11:13:17+00:00",
+    "densest": null
+   }
+  ]
+ },
+ "ai_metrics": {
+  "summary": {
+   "stories": 0,
+   "costed": 0,
+   "cost_usd": 0,
+   "cost_per_story": null,
+   "by_agent": [],
+   "agents": [],
+   "stories_by_stop": {},
+   "weekly": [],
+   "priced": true,
+   "coded": 0,
+   "first_attempt": 0,
+   "first_attempt_rate": null,
+   "refusals": [],
+   "refusal_total": 0,
+   "reviews": 0,
+   "changes_requested": 0,
+   "findings": {
+    "blocking": 0,
+    "major": 0,
+    "minor": 0,
+    "info": 0
+   },
+   "predictions": 0,
+   "recall": null,
+   "precision": null,
+   "costliest": []
+  },
+  "synced": {
+   "read": 0,
+   "kept": 0
+  },
+  "as_of": "2026-12-11 11:13"
+ },
+ "admin": {
+  "spend": {
+   "days": [
+    {
+     "day": "2026-12-05",
+     "spent": 0.0
+    },
+    {
+     "day": "2026-12-06",
+     "spent": 0.0
+    },
+    {
+     "day": "2026-12-07",
+     "spent": 0.0
+    },
+    {
+     "day": "2026-12-08",
+     "spent": 0.0
+    },
+    {
+     "day": "2026-12-09",
+     "spent": 0.0
+    },
+    {
+     "day": "2026-12-10",
+     "spent": 2.522102
+    },
+    {
+     "day": "2026-12-11",
+     "spent": 0.0
+    }
+   ],
+   "per_day_usd": 100.0,
+   "per_story_usd": 8.0,
+   "warn_at": 0.5,
+   "timezone": "UTC"
+  },
+  "held": [],
+  "alerts": [],
+  "in_flight": [],
+  "health_issue": "SCRUM-512"
+ },
+ "site_url": "",
+ "source": "full runs on the default branch"
+}
