@@ -1,6 +1,6 @@
 {
   "framework_version": "1.0.0-rc.5",
-  "framework_ref": "ff52e85ef1c8f4973eb16ddef825aa6135436ded",
+  "framework_ref": "5a2b9daa24b032a085e814f53b0b51ba0d88cd7c",
   "pipeline": true,
   "files": {
     "pages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -9,7 +9,7 @@
     "tests/conftest.py": "14b59da3df74fe36b39dbf149feb748345e37ee204a64b59d8403b3af8a6d7c4",
     "tests/step_defs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/step_defs/conftest.py": "3df5cc824af9e4f03d74bf8b4280fcd0675e46b503607a4e6777a490fac695f9",
-    ".github/workflows/agent0_impact.yml": "f71a0e9f9f237896d3d9bcdd4049a7310a43f51e02c4564e44d5460f43e915fb",
+    ".github/workflows/agent0_impact.yml": "4cd85b9955fd12ba88edf38764cd5206709953735ae8710d69fb7a719bfa050c",
     ".github/workflows/agent1_analyst.yml": "3e56fc34ac19ac4613c583e519360a3dca8f3f9f2dc94c18080eacc38d9be16f",
     ".github/workflows/agent1_coverage_map.yml": "00bdc36126ceb80924246d4f5bb83ce0af7dbf4bd4cb333b1cf7cbad4a85c1bc",
     ".github/workflows/agent2_coder.yml": "e34b5d3a303500cb89ee9ed7db97c67639058953783997c322f5b1d263b35d5f",
