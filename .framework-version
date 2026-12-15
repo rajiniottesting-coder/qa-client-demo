@@ -1,6 +1,6 @@
 {
-  "framework_version": "1.0.0-rc.5",
-  "framework_ref": "5a2b9daa24b032a085e814f53b0b51ba0d88cd7c",
+  "framework_version": "1.0.0-rc.5.1",
+  "framework_ref": "007b5799fbfb16d6ae8955ef4c51ebe7f3acbd54",
   "pipeline": true,
   "files": {
     "pages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -12,10 +12,10 @@
     ".github/workflows/agent0_impact.yml": "4cd85b9955fd12ba88edf38764cd5206709953735ae8710d69fb7a719bfa050c",
     ".github/workflows/agent1_analyst.yml": "3e56fc34ac19ac4613c583e519360a3dca8f3f9f2dc94c18080eacc38d9be16f",
     ".github/workflows/agent1_coverage_map.yml": "00bdc36126ceb80924246d4f5bb83ce0af7dbf4bd4cb333b1cf7cbad4a85c1bc",
-    ".github/workflows/agent2_coder.yml": "e34b5d3a303500cb89ee9ed7db97c67639058953783997c322f5b1d263b35d5f",
+    ".github/workflows/agent2_coder.yml": "1814c8877cd227f81d0b112640b31d3d166d7340068074233836043a040b308f",
     ".github/workflows/agent2_review_fix.yml": "07ce32fddcdd1165002c949ffac23f3d7d90285cad6d666224495fc2bf20721c",
     ".github/workflows/agent3-reviewer.yml": "4336f42e3156aa5ad22868de376543ba677a28a5081bfc3dc76fb4501dbf34b1",
-    ".github/workflows/agent4_runner.yml": "ef68941e53cde30db987ff98519aa002a36f38e93b004ca94d28fc24cb3d9489",
+    ".github/workflows/agent4_runner.yml": "ae837885eb53202cc1ad970e50e46371b2ca04ccb87c54fec2b56a5ccb23a0f2",
     ".github/workflows/artifact_cleanup.yml": "1d89c3d6d83818fcd4d5bbc84dad0fce5c2d0658140d45eb38e781a7b4c55614",
     ".github/workflows/delete_issues.yml": "8ac3214012e70d5ea731cb808b4e0c9e58e3988b83809b16690352dcd73387bc",
     ".github/workflows/deployment_signal.yml": "a4139ae0ecbab0fa16cde7d5663aefd6be14fad85337c5a4e73870fb55c3a352",
