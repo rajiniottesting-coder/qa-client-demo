@@ -138,7 +138,17 @@ jobs:
       - name: The application's login secrets (APP_USER_*, APP_PASSWORD*)
         uses: ./.github/actions/app-secrets
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"APP_USER_REGISTERED": ${{ toJSON(secrets.APP_USER_REGISTERED) }},
+            "APP_USER_REGISTERED_W1": ${{ toJSON(secrets.APP_USER_REGISTERED_W1) }},
+            "APP_USER_REGISTERED_W2": ${{ toJSON(secrets.APP_USER_REGISTERED_W2) }},
+            "APP_PASSWORD_REGISTERED": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED) }},
+            "APP_PASSWORD_REGISTERED_W1": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W1) }},
+            "APP_PASSWORD_REGISTERED_W2": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W2) }},
+            "APP_PASSWORD": ${{ toJSON(secrets.APP_PASSWORD) }},
+            "APP_PASSWORD_W1": ${{ toJSON(secrets.APP_PASSWORD_W1) }},
+            "APP_PASSWORD_W2": ${{ toJSON(secrets.APP_PASSWORD_W2) }}
+            }
 
       - name: Verify the inventory (qa job inventory-health --phase check)
         # The browser (unless the image has it), the check, the probe and the
@@ -174,7 +184,13 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/tracker-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"JIRA_URL": ${{ toJSON(secrets.JIRA_URL) }},
+            "JIRA_EMAIL": ${{ toJSON(secrets.JIRA_EMAIL) }},
+            "JIRA_API_TOKEN": ${{ toJSON(secrets.JIRA_API_TOKEN) }},
+            "JIRA_PROJECT_KEY": ${{ toJSON(secrets.JIRA_PROJECT_KEY) }},
+            "JIRA_BOARD_ID": ${{ toJSON(secrets.JIRA_BOARD_ID) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: Report (qa job inventory-health --phase report)

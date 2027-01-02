@@ -171,7 +171,13 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/tracker-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"JIRA_URL": ${{ toJSON(secrets.JIRA_URL) }},
+            "JIRA_EMAIL": ${{ toJSON(secrets.JIRA_EMAIL) }},
+            "JIRA_API_TOKEN": ${{ toJSON(secrets.JIRA_API_TOKEN) }},
+            "JIRA_PROJECT_KEY": ${{ toJSON(secrets.JIRA_PROJECT_KEY) }},
+            "JIRA_BOARD_ID": ${{ toJSON(secrets.JIRA_BOARD_ID) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: The model provider's settings (the ones its adapter declares)
@@ -180,7 +186,10 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/model-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"OPENAI_API_KEY": ${{ toJSON(secrets.OPENAI_API_KEY) }},
+            "OPENAI_API_BASE": ${{ toJSON(secrets.OPENAI_API_BASE) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: Agent 2 (qa job agent2 --phase code)
@@ -219,7 +228,17 @@ jobs:
         if: ${{ !cancelled() && steps.code.outputs.explore == 'true' }}
         uses: ./.github/actions/app-secrets
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"APP_USER_REGISTERED": ${{ toJSON(secrets.APP_USER_REGISTERED) }},
+            "APP_USER_REGISTERED_W1": ${{ toJSON(secrets.APP_USER_REGISTERED_W1) }},
+            "APP_USER_REGISTERED_W2": ${{ toJSON(secrets.APP_USER_REGISTERED_W2) }},
+            "APP_PASSWORD_REGISTERED": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED) }},
+            "APP_PASSWORD_REGISTERED_W1": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W1) }},
+            "APP_PASSWORD_REGISTERED_W2": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W2) }},
+            "APP_PASSWORD": ${{ toJSON(secrets.APP_PASSWORD) }},
+            "APP_PASSWORD_W1": ${{ toJSON(secrets.APP_PASSWORD_W1) }},
+            "APP_PASSWORD_W2": ${{ toJSON(secrets.APP_PASSWORD_W2) }}
+            }
 
       - name: Agent 2 (qa job agent2 --phase explore)
         # The browser, the exploration, and Agent 2 again while stories wait.
