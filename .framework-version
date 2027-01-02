@@ -1,12 +1,12 @@
 {
   "framework_version": "1.0.0-rc.5.2",
-  "framework_ref": "d1d8d8ad74483e775084e6ff8070b5d490e37012",
+  "framework_ref": "df3fd9b8c8a3aefca4c1c70452e2f8bd919b8431",
   "pipeline": true,
   "files": {
     "pages/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "pages/base_page.py": "b1f92a10cd8fda69384cf2a43ee7cd97a1d56ae653dff441e74764e062820b91",
     "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "tests/conftest.py": "14b59da3df74fe36b39dbf149feb748345e37ee204a64b59d8403b3af8a6d7c4",
+    "tests/conftest.py": "75a7617955daccf5c4d2c53e5b8f66ba59fc5a17f2164faae1307240d8911d98",
     "tests/step_defs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "tests/step_defs/conftest.py": "3df5cc824af9e4f03d74bf8b4280fcd0675e46b503607a4e6777a490fac695f9",
     ".github/workflows/agent0_impact.yml": "01bb349dc096f4a1b50c1a2b2c17ba61280a6c54a14b45403668f3fac677f10b",
