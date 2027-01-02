@@ -26,6 +26,13 @@ implemented: not creating the account, not confirming it, not signing in as it,
 not deleting it. Use the shared `registered` role and assert relatively. See
 `account.md` for what to do when a test case seems to need a fresh identity.
 
+- The "New User Signup!" form has a Name field, an Email Address field and a Signup button.
+- Signup is refused when a required field is empty or blank. The visitor stays on `/login`, the "New User Signup!" heading is still shown, and `/signup` is never reached. Verified cases:
+  - both fields empty
+  - Name `Jane Doe` with Email Address empty
+  - Name empty with Email Address `demo.user@example.com`
+  - both fields whitespace-only (`'   '`)
+
 ## Failure messages
 
 - Wrong credentials → "Your email or password is incorrect!"
