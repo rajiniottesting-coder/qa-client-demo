@@ -104,7 +104,13 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/tracker-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"JIRA_URL": ${{ toJSON(secrets.JIRA_URL) }},
+            "JIRA_EMAIL": ${{ toJSON(secrets.JIRA_EMAIL) }},
+            "JIRA_API_TOKEN": ${{ toJSON(secrets.JIRA_API_TOKEN) }},
+            "JIRA_PROJECT_KEY": ${{ toJSON(secrets.JIRA_PROJECT_KEY) }},
+            "JIRA_BOARD_ID": ${{ toJSON(secrets.JIRA_BOARD_ID) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: The model provider's settings (the ones its adapter declares)
@@ -113,7 +119,10 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/model-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"OPENAI_API_KEY": ${{ toJSON(secrets.OPENAI_API_KEY) }},
+            "OPENAI_API_BASE": ${{ toJSON(secrets.OPENAI_API_BASE) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: Story Done (qa job story-done)

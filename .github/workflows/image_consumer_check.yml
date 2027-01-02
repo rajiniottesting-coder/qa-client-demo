@@ -71,7 +71,24 @@ jobs:
 
       - name: Every agent and step from the image
         env:
-          SECRETS_JSON: ${{ toJSON(secrets) }}
+          SECRETS_JSON: >-
+            {"JIRA_URL": ${{ toJSON(secrets.JIRA_URL) }},
+            "JIRA_EMAIL": ${{ toJSON(secrets.JIRA_EMAIL) }},
+            "JIRA_API_TOKEN": ${{ toJSON(secrets.JIRA_API_TOKEN) }},
+            "JIRA_PROJECT_KEY": ${{ toJSON(secrets.JIRA_PROJECT_KEY) }},
+            "JIRA_BOARD_ID": ${{ toJSON(secrets.JIRA_BOARD_ID) }},
+            "OPENAI_API_KEY": ${{ toJSON(secrets.OPENAI_API_KEY) }},
+            "OPENAI_API_BASE": ${{ toJSON(secrets.OPENAI_API_BASE) }},
+            "APP_USER_REGISTERED": ${{ toJSON(secrets.APP_USER_REGISTERED) }},
+            "APP_USER_REGISTERED_W1": ${{ toJSON(secrets.APP_USER_REGISTERED_W1) }},
+            "APP_USER_REGISTERED_W2": ${{ toJSON(secrets.APP_USER_REGISTERED_W2) }},
+            "APP_PASSWORD_REGISTERED": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED) }},
+            "APP_PASSWORD_REGISTERED_W1": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W1) }},
+            "APP_PASSWORD_REGISTERED_W2": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W2) }},
+            "APP_PASSWORD": ${{ toJSON(secrets.APP_PASSWORD) }},
+            "APP_PASSWORD_W1": ${{ toJSON(secrets.APP_PASSWORD_W1) }},
+            "APP_PASSWORD_W2": ${{ toJSON(secrets.APP_PASSWORD_W2) }}
+            }
           VARS_JSON: ${{ toJSON(vars) }}
           REPO_TOKEN: ${{ steps.identity.outputs.token }}
           REPO: ${{ github.repository }}
@@ -87,7 +104,7 @@ jobs:
           import json, os, re, sys
           s, v = json.loads(os.environ["SECRETS_JSON"]), json.loads(os.environ["VARS_JSON"])
           keep = re.compile(r"^(JIRA_|OPENAI_|LLM_|APP_USER_|APP_PASSWORD)")
-          out = {k: x for d in (v, s) for k, x in d.items() if keep.match(k)}
+          out = {k: x for d in (v, s) for k, x in d.items() if x and keep.match(k)}
           out.update(GITHUB_TOKEN=os.environ["REPO_TOKEN"], GITHUB_REPO=os.environ["REPO"],
                      QA_OUTPUT_FILE="/project/reports/steps.env", CI="true")
           with open(sys.argv[1], "w") as f:

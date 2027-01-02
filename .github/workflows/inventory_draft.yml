@@ -87,7 +87,17 @@ jobs:
       - name: The application's login secrets (APP_USER_*, APP_PASSWORD*)
         uses: ./.github/actions/app-secrets
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"APP_USER_REGISTERED": ${{ toJSON(secrets.APP_USER_REGISTERED) }},
+            "APP_USER_REGISTERED_W1": ${{ toJSON(secrets.APP_USER_REGISTERED_W1) }},
+            "APP_USER_REGISTERED_W2": ${{ toJSON(secrets.APP_USER_REGISTERED_W2) }},
+            "APP_PASSWORD_REGISTERED": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED) }},
+            "APP_PASSWORD_REGISTERED_W1": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W1) }},
+            "APP_PASSWORD_REGISTERED_W2": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W2) }},
+            "APP_PASSWORD": ${{ toJSON(secrets.APP_PASSWORD) }},
+            "APP_PASSWORD_W1": ${{ toJSON(secrets.APP_PASSWORD_W1) }},
+            "APP_PASSWORD_W2": ${{ toJSON(secrets.APP_PASSWORD_W2) }}
+            }
 
       - name: Crawl the application (qa job inventory-draft)
         # The browser (unless the image has it), the crawl with the

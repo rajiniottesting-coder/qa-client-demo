@@ -180,7 +180,13 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/tracker-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"JIRA_URL": ${{ toJSON(secrets.JIRA_URL) }},
+            "JIRA_EMAIL": ${{ toJSON(secrets.JIRA_EMAIL) }},
+            "JIRA_API_TOKEN": ${{ toJSON(secrets.JIRA_API_TOKEN) }},
+            "JIRA_PROJECT_KEY": ${{ toJSON(secrets.JIRA_PROJECT_KEY) }},
+            "JIRA_BOARD_ID": ${{ toJSON(secrets.JIRA_BOARD_ID) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: The model provider's settings (the ones its adapter declares)
@@ -189,7 +195,10 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/model-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"OPENAI_API_KEY": ${{ toJSON(secrets.OPENAI_API_KEY) }},
+            "OPENAI_API_BASE": ${{ toJSON(secrets.OPENAI_API_BASE) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: Agent 0 (qa job agent0-scan)
@@ -267,7 +276,13 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/tracker-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"JIRA_URL": ${{ toJSON(secrets.JIRA_URL) }},
+            "JIRA_EMAIL": ${{ toJSON(secrets.JIRA_EMAIL) }},
+            "JIRA_API_TOKEN": ${{ toJSON(secrets.JIRA_API_TOKEN) }},
+            "JIRA_PROJECT_KEY": ${{ toJSON(secrets.JIRA_PROJECT_KEY) }},
+            "JIRA_BOARD_ID": ${{ toJSON(secrets.JIRA_BOARD_ID) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: Settle stories labelled impact-applied (qa job agent0-reconcile)
@@ -340,7 +355,13 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./base/.github/actions/tracker-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"JIRA_URL": ${{ toJSON(secrets.JIRA_URL) }},
+            "JIRA_EMAIL": ${{ toJSON(secrets.JIRA_EMAIL) }},
+            "JIRA_API_TOKEN": ${{ toJSON(secrets.JIRA_API_TOKEN) }},
+            "JIRA_PROJECT_KEY": ${{ toJSON(secrets.JIRA_PROJECT_KEY) }},
+            "JIRA_BOARD_ID": ${{ toJSON(secrets.JIRA_BOARD_ID) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: Analyse and comment (qa job agent0-code-change)
@@ -424,14 +445,30 @@ jobs:
       - name: The application's login secrets (APP_USER_*, APP_PASSWORD*)
         uses: ./.github/actions/app-secrets
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"APP_USER_REGISTERED": ${{ toJSON(secrets.APP_USER_REGISTERED) }},
+            "APP_USER_REGISTERED_W1": ${{ toJSON(secrets.APP_USER_REGISTERED_W1) }},
+            "APP_USER_REGISTERED_W2": ${{ toJSON(secrets.APP_USER_REGISTERED_W2) }},
+            "APP_PASSWORD_REGISTERED": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED) }},
+            "APP_PASSWORD_REGISTERED_W1": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W1) }},
+            "APP_PASSWORD_REGISTERED_W2": ${{ toJSON(secrets.APP_PASSWORD_REGISTERED_W2) }},
+            "APP_PASSWORD": ${{ toJSON(secrets.APP_PASSWORD) }},
+            "APP_PASSWORD_W1": ${{ toJSON(secrets.APP_PASSWORD_W1) }},
+            "APP_PASSWORD_W2": ${{ toJSON(secrets.APP_PASSWORD_W2) }}
+            }
 
       - name: The tracker's settings (the ones its adapter declares)
         # Every later step of the job has them; none here runs a pull request's code.
         if: ${{ !cancelled() }}
         uses: ./.github/actions/tracker-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"JIRA_URL": ${{ toJSON(secrets.JIRA_URL) }},
+            "JIRA_EMAIL": ${{ toJSON(secrets.JIRA_EMAIL) }},
+            "JIRA_API_TOKEN": ${{ toJSON(secrets.JIRA_API_TOKEN) }},
+            "JIRA_PROJECT_KEY": ${{ toJSON(secrets.JIRA_PROJECT_KEY) }},
+            "JIRA_BOARD_ID": ${{ toJSON(secrets.JIRA_BOARD_ID) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: The model provider's settings (the ones its adapter declares)
@@ -440,7 +477,10 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ./.github/actions/model-settings
         with:
-          secrets: ${{ toJSON(secrets) }}
+          secrets: >-
+            {"OPENAI_API_KEY": ${{ toJSON(secrets.OPENAI_API_KEY) }},
+            "OPENAI_API_BASE": ${{ toJSON(secrets.OPENAI_API_BASE) }}
+            }
           vars: ${{ toJSON(vars) }}
 
       - name: Check and analyse the drift (qa job agent0-drift --phase drift)
